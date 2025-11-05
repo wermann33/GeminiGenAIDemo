@@ -1,0 +1,43 @@
+﻿@page
+@model GeminiGenAiDemo.Pages.IndexModel
+@{
+    ViewData["Title"] = "GenAI Prompt Tester";
+}
+
+<div class="card">
+    <div class="body">
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <label for="Prompt" class="label">Prompt</label>
+            <textarea id="Prompt" name="Prompt">@Model.Prompt</textarea>
+
+            <div class="row">
+                <button type="submit" class="btn primary">Send</button>
+                <button type="submit" name="demo" value="1" class="btn ghost">Use demo prompt</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ResultJson))
+{
+    <h2>Result</h2>
+    <div class="card">
+        <div class="body">
+            <pre>@(Model.ResultJsonPretty ?? Model.ResultJson)</pre>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <h2 class="error">Error</h2>
+    <div class="card">
+        <div class="body">
+            <pre class="error">@Model.Error</pre>
+        </div>
+    </div>
+}
+
+<p class="muted">Backend: @Model.BackendBaseUrl</p>

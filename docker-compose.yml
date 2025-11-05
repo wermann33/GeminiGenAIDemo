@@ -1,0 +1,21 @@
+services:
+  geminiserver:
+    build:
+      context: GeminiServer
+      dockerfile: Dockerfile
+    ports:
+      - "8090:8090"
+    env_file:
+      - GeminiServer/.env
+
+  geminiclient:
+    build:
+      context: GeminiClient
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_BASE: "http://geminiserver:8090"
+    ports:
+      - "8081:8080"
+    depends_on:
+      - geminiserver
+

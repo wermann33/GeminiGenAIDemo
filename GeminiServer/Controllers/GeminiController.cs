@@ -1,0 +1,20 @@
+﻿using GeminiServer.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GeminiServer.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class GeminiController(GeminiService service) : ControllerBase
+    {
+        [HttpPost("summarize")]
+        public async Task<IActionResult> Summarize([FromBody] PromptRequest req)
+        {
+            var result = await service.SendPromptAsync(req.Text);
+            return Ok(result);
+        }
+    }
+
+    public record PromptRequest(string Text);
+
+}
