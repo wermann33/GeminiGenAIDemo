@@ -18,6 +18,13 @@ namespace GeminiServer.Services
                     {
                         parts = new[] { new { text } }
                     }
+                },
+                generationConfig = new
+                {
+                    temperature = 0.7,      // creativity vs. determinism (higher = more random) (how creative the answer is)
+                    topK = 40,              // sample from topK most likely tokens (how many word options are considered)
+                    topP = 0.9,             // nucleus sampling, cumulative probability limit (how wide the choice range is)
+                    maxOutputTokens = 512   // maximum length of the model output (how long the answer can be)
                 }
             };
 
